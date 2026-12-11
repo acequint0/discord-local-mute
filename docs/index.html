@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LocalMute — temporary client-side mute for BetterDiscord</title>
+<meta name="description" content="Mute someone on your own Discord client only, for a fixed amount of time. Nothing is sent to Discord and nobody else sees any difference.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔇</text></svg>">
+<style>
+  :root {
+    --bg: #0f1117;
+    --panel: #171a23;
+    --panel-2: #1e2230;
+    --text: #e7e9ee;
+    --muted: #a0a6b8;
+    --accent: #5865f2;
+    --accent-2: #8b5cf6;
+    --line: #2a2f3e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  a { color: #9aa6ff; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 22px; }
+  header {
+    padding: 76px 0 56px;
+    text-align: center;
+    background:
+      radial-gradient(700px 300px at 50% -80px, rgba(88, 101, 242, .35), transparent 70%),
+      radial-gradient(500px 240px at 80% 0, rgba(139, 92, 246, .18), transparent 70%);
+    border-bottom: 1px solid var(--line);
+  }
+  .badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--panel);
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: .02em;
+  }
+  h1 { font-size: clamp(32px, 6vw, 52px); margin: 18px 0 10px; letter-spacing: -.02em; }
+  .tagline { color: var(--muted); font-size: clamp(16px, 2.4vw, 19px); max-width: 620px; margin: 0 auto; }
+  .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 30px; }
+  .btn {
+    display: inline-block;
+    padding: 13px 22px;
+    border-radius: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid transparent;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #4752c4; }
+  .btn-secondary { background: var(--panel); color: var(--text); border-color: var(--line); }
+  .btn-secondary:hover { background: var(--panel-2); }
+  main { padding: 54px 0 20px; }
+  h2 { font-size: 22px; margin: 0 0 18px; letter-spacing: -.01em; }
+  section { margin-bottom: 46px; }
+  ol, ul { margin: 0; padding-left: 22px; }
+  li { margin-bottom: 9px; color: var(--muted); }
+  li strong { color: var(--text); }
+  code {
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 1px 6px;
+    font-size: 14px;
+    color: #d6d9e6;
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .card h3 { margin: 0 0 6px; font-size: 16px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .promo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 22px 24px;
+    border-radius: 14px;
+    border: 1px solid rgba(139, 92, 246, .45);
+    background: linear-gradient(135deg, rgba(88, 101, 242, .18), rgba(139, 92, 246, .14));
+  }
+  .promo h2 { margin: 0 0 4px; font-size: 18px; }
+  .promo p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 26px 0 44px;
+    color: var(--muted);
+    font-size: 14px;
+    text-align: center;
+  }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="badge">BetterDiscord plugin · v1.0.2</span>
+    <h1>LocalMute</h1>
+    <p class="tagline">
+      Mute someone on <strong>your own client only</strong>, for a fixed amount of time.
+      Their messages disappear from your view and come back when the timer ends.
+      Nothing is sent to Discord.
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://github.com/acequint0/discord-local-mute/releases/latest/download/LocalMute.plugin.js">Download plugin</a>
+      <a class="btn btn-secondary" href="https://github.com/acequint0/discord-local-mute">View source</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2>Install</h2>
+    <ol>
+      <li>Install <a href="https://betterdiscord.app/">BetterDiscord</a> if you don't have it.</li>
+      <li>Download <code>LocalMute.plugin.js</code> with the button above.</li>
+      <li>In Discord, open <strong>User Settings → Plugins → Open Plugin Folder</strong>.</li>
+      <li>Drop the file in that folder, enable <strong>LocalMute</strong>, and press <kbd>Ctrl</kbd>+<kbd>R</kbd> if Discord was already running.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Right-click to mute</h3>
+        <p>Pick 5 minutes up to 3 days from the user's context menu. Their messages are hidden everywhere, instantly.</p>
+      </div>
+      <div class="card">
+        <h3>Ends on its own</h3>
+        <p>A live countdown sits in the same menu so you can unmute early. Expired mutes clean themselves up.</p>
+      </div>
+      <div class="card">
+        <h3>Stays local</h3>
+        <p>Mutes are saved on your machine and survive a restart. No requests, no server changes, no one else affected.</p>
+      </div>
+      <div class="card">
+        <h3>Honest limits</h3>
+        <p>It hides chat messages, not pings, DMs, or typing indicators. BetterDiscord only — Vencord's API is different.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="promo">
+    <div>
+      <h2>Built with Freebuff</h2>
+      <p>Chat with an AI coding agent and ship real projects, for free.</p>
+    </div>
+    <a class="btn btn-primary" href="https://freebuff.com" target="_blank" rel="noopener">Try Freebuff</a>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    MIT licensed · <a href="https://github.com/acequint0/discord-local-mute">acequint0/discord-local-mute</a>
+  </div>
+</footer>
+
+</body>
+</html>
