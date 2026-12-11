@@ -1,8 +1,8 @@
 /**
  * @name LocalMute
- * @author Codebuff
+ * @author acequint0
  * @description Mute someone on your own client only, for a set amount of time. Their messages are hidden from you and reappear when the timer ends. Nothing is sent to Discord and nobody else is affected.
- * @version 1.0.0
+ * @version 1.0.1
  */
 
 "use strict";
